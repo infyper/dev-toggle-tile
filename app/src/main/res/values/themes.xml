@@ -3,6 +3,7 @@
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:colorPrimary">@color/accent</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
     <style name="Section">
         <item name="android:layout_width">match_parent</item>

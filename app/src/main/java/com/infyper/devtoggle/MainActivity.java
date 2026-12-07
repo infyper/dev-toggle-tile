@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
         toggleButton.setOnClickListener(v -> toggle());
 
         if (Build.VERSION.SDK_INT < 33) {
-            ((TextView) findViewById(R.id.add_tile_hint)).setText(R.string.add_tile_manual);
+            ((TextView) findViewById(R.id.add_tile_hint)).setText(manualTileHint());
             findViewById(R.id.add_tile_button).setVisibility(View.GONE);
         }
     }
@@ -61,7 +61,8 @@ public class MainActivity extends Activity {
         permissionStatus.setText(granted ? R.string.permission_granted : R.string.permission_missing);
         permissionStatus.setTextColor(getColor(granted ? R.color.ok : R.color.warn));
         grantSection.setVisibility(granted ? View.GONE : View.VISIBLE);
-        modeStatus.setText(on ? R.string.mode_on : R.string.mode_off);
+        modeStatus.setText(DevMode.isUsbDebuggingOn(this) ? R.string.mode_on
+                : on ? R.string.mode_dev_only : R.string.mode_off);
         toggleButton.setEnabled(granted);
         toggleButton.setText(on ? R.string.turn_off : R.string.turn_on);
         TileService.requestListeningState(this, tileComponent());
@@ -98,18 +99,26 @@ public class MainActivity extends Activity {
                         case StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED:
                             msg = R.string.tile_not_added; break;
                         default:
-                            msg = R.string.add_tile_manual; break;
+                            msg = 0; break;
                     }
-                    addTileResult.setText(msg);
+                    addTileResult.setText(msg == 0 ? manualTileHint() : getString(msg));
                     addTileResult.setVisibility(View.VISIBLE);
                 });
     }
 
+    private String manualTileHint() {
+        return getString(R.string.add_tile_manual, getString(R.string.tile_label));
+    }
+
+    /** 개발자 옵션이 아직 없으면 휴대전화 정보(빌드 번호 7번 누르기)로 보낸다. */
     private void openDeveloperOptions() {
+        String action = DevMode.isDeveloperOptionsOn(this)
+                ? Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS
+                : Settings.ACTION_DEVICE_INFO_SETTINGS;
         try {
-            startActivity(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+            startActivity(new Intent(action));
         } catch (Exception e) {
-            startActivity(new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS));
+            startActivity(new Intent(Settings.ACTION_SETTINGS));
         }
     }
 

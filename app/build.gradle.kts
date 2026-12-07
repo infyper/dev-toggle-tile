@@ -10,6 +10,10 @@ val signingFile = file(
         ?: "${System.getProperty("user.home")}/.config/infyper/devtoggle/signing.properties"
 )
 val signing = Properties().apply { if (signingFile.exists()) signingFile.inputStream().use { load(it) } }
+if (signingFile.exists()) {
+    val missing = listOf("storeFile", "storePassword", "keyAlias", "keyPassword").filter { signing.getProperty(it).isNullOrBlank() }
+    if (missing.isNotEmpty()) throw GradleException("$signingFile 에 없는 값: ${missing.joinToString()}")
+}
 
 android {
     namespace = "com.infyper.devtoggle"

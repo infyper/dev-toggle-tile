@@ -10,8 +10,8 @@ final class DevMode {
     private static final String DEV = Settings.Global.DEVELOPMENT_SETTINGS_ENABLED;
     private static final String ADB = Settings.Global.ADB_ENABLED;
 
-    static final String GRANT_COMMAND_PREFIX = "adb shell pm grant ";
-    static final String GRANT_COMMAND_SUFFIX = " android.permission.WRITE_SECURE_SETTINGS";
+    private static final String GRANT_COMMAND_PREFIX = "adb shell pm grant ";
+    private static final String GRANT_COMMAND_SUFFIX = " android.permission.WRITE_SECURE_SETTINGS";
 
     private DevMode() {}
 
@@ -32,6 +32,10 @@ final class DevMode {
 
     static boolean isUsbDebuggingOn(Context context) {
         return Settings.Global.getInt(context.getContentResolver(), ADB, 0) == 1;
+    }
+
+    static boolean isDeveloperOptionsOn(Context context) {
+        return Settings.Global.getInt(context.getContentResolver(), DEV, 0) == 1;
     }
 
     /** @return 바꾼 뒤 상태. 권한이 없으면 SecurityException. */

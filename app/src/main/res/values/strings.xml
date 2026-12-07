@@ -4,6 +4,7 @@
     <string name="tile_label">Dev mode</string>
     <string name="tile_sub_on">USB debugging on</string>
     <string name="tile_sub_off">Off</string>
+    <string name="tile_sub_dev_only">Developer options only</string>
     <string name="tile_sub_need_setup">Tap to set up</string>
     <string name="intro">Turn Developer options and USB debugging on or off together from one Quick Settings tile. Turning off switches both off.</string>
     <string name="section_status">Status</string>
@@ -11,10 +12,11 @@
     <string name="permission_missing">✗ One-time setup needed</string>
     <string name="mode_on">Developer options / USB debugging: ON</string>
     <string name="mode_off">Developer options / USB debugging: OFF</string>
+    <string name="mode_dev_only">Developer options ON · USB debugging OFF</string>
     <string name="turn_on">Turn on now</string>
     <string name="turn_off">Turn off now</string>
     <string name="section_grant">Step 1 · Grant permission (once)</string>
-    <string name="grant_steps">Android does not let apps request this permission with a dialog. Grant it once from a computer:\n1. Turn on Developer options and USB debugging.\n2. Connect the phone to a computer with adb installed.\n3. Run the command below on the computer.</string>
+    <string name="grant_steps">Android does not let apps request this permission with a dialog. Grant it once from a computer:\n1. Turn on Developer options (Settings › About phone › tap Build number 7 times), then USB debugging.\n2. Connect the phone to a computer with adb installed.\n3. Run the command below on the computer.</string>
     <string name="open_dev_options">Open Developer options</string>
     <string name="copy_command">Copy command</string>
     <string name="recheck">Check again</string>
@@ -23,7 +25,7 @@
     <string name="section_tile">Step 2 · Add the tile</string>
     <string name="add_tile_hint">Add the tile to Quick Settings (swipe down from the status bar).</string>
     <string name="add_tile">Add tile to Quick Settings</string>
-    <string name="add_tile_manual">Swipe down from the status bar, tap the edit (pencil) button, and drag \"Dev mode\" into your tiles.</string>
+    <string name="add_tile_manual">Swipe down from the status bar, tap the edit (pencil) button, and drag \"%1$s\" into your tiles.</string>
     <string name="tile_added">Tile added.</string>
     <string name="tile_already">The tile is already in Quick Settings.</string>
     <string name="tile_not_added">Tile was not added.</string>

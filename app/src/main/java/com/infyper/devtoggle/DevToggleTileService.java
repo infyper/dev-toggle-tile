@@ -24,6 +24,15 @@ public class DevToggleTileService extends TileService {
             openSetup();
             return;
         }
+        // 켜는 것은 잠금을 푼 뒤에만(잠긴 폰에서 USB 디버깅을 켜지 못하게). 끄는 것은 바로.
+        if (!DevMode.isOn(this) && isLocked()) {
+            unlockAndRun(this::toggle);
+            return;
+        }
+        toggle();
+    }
+
+    private void toggle() {
         try {
             DevMode.toggle(this);
         } catch (SecurityException e) {
@@ -34,6 +43,7 @@ public class DevToggleTileService extends TileService {
     }
 
     @SuppressLint("StartActivityAndCollapseDeprecated")
+    @SuppressWarnings("deprecation")
     private void openSetup() {
         Intent intent = new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -55,7 +65,8 @@ public class DevToggleTileService extends TileService {
         tile.setLabel(getString(R.string.tile_label));
         if (Build.VERSION.SDK_INT >= 29) {
             tile.setSubtitle(getString(!granted ? R.string.tile_sub_need_setup
-                    : on ? R.string.tile_sub_on : R.string.tile_sub_off));
+                    : DevMode.isUsbDebuggingOn(this) ? R.string.tile_sub_on
+                    : on ? R.string.tile_sub_dev_only : R.string.tile_sub_off));
         }
         tile.updateTile();
     }
