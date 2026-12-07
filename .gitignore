@@ -7,3 +7,4 @@ local.properties
 signing.properties
 .idea/
 *.iml
+docs/internal/
